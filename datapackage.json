@@ -1,7 +1,7 @@
 {
   "name": "us-natural-gas-prices-by-state",
   "title": "US Natural Gas Prices by State, for Homes and Businesses",
-  "description": "US homes paid $15.23 per thousand cubic feet of natural gas in 2025, 41% more than in 2020. Homes in Massachusetts paid over three times as much as in Idaho. Prices for homes and businesses by state, yearly and monthly since 1989.",
+  "description": "US homes paid $15.23 per thousand cubic feet of natural gas in 2025, 41% more than in 2020 (14% after inflation). Homes in Massachusetts paid over three times as much as in Idaho. Prices for homes and businesses by state, yearly and monthly since 1989.",
   "keywords": [
     "natural gas prices by state",
     "residential natural gas price",
@@ -126,7 +126,7 @@
     {
       "name": "since-1990",
       "title": "US homes paid 41% more for natural gas in 2025 than in 2020. In Massachusetts it was 71% more",
-      "description": "Average price for homes, US dollars per thousand cubic feet, by year, 1990 to 2025. Taxes and fixed charges included; not adjusted for inflation.",
+      "description": "Average price for homes, US dollars per thousand cubic feet, by year, 1990 to 2025. Taxes and fixed charges included; not adjusted for inflation. After inflation the US rise since 2020 is about 14%.",
       "resources": [
         "annual"
       ],
@@ -170,7 +170,10 @@
                   "grid": false
                 },
                 "scale": {
-                  "domainMin": 1990,
+                  "domain": [
+                    1990,
+                    2025
+                  ],
                   "nice": false
                 }
               },
@@ -230,7 +233,10 @@
                   "grid": false
                 },
                 "scale": {
-                  "domainMin": 1990,
+                  "domain": [
+                    1990,
+                    2025
+                  ],
                   "nice": false
                 }
               },
@@ -290,7 +296,10 @@
                   "grid": false
                 },
                 "scale": {
-                  "domainMin": 1990,
+                  "domain": [
+                    1990,
+                    2025
+                  ],
                   "nice": false
                 }
               },
@@ -358,7 +367,10 @@
                   "grid": false
                 },
                 "scale": {
-                  "domainMin": 1990,
+                  "domain": [
+                    1990,
+                    2025
+                  ],
                   "nice": false
                 }
               },
@@ -384,10 +396,10 @@
           {
             "transform": [
               {
-                "filter": "datum.area == 'United States' && datum.yr == 1995"
+                "filter": "datum.area == 'United States' && datum.yr == 1994"
               },
               {
-                "calculate": "'US average'",
+                "calculate": "'US'",
                 "as": "lab"
               }
             ],
@@ -398,7 +410,7 @@
               "color": "#111827",
               "align": "center",
               "dx": 0,
-              "dy": -17
+              "dy": -12
             },
             "encoding": {
               "x": {
@@ -411,7 +423,10 @@
                   "grid": false
                 },
                 "scale": {
-                  "domainMin": 1990,
+                  "domain": [
+                    1990,
+                    2025
+                  ],
                   "nice": false
                 }
               },
@@ -464,7 +479,10 @@
                   "grid": false
                 },
                 "scale": {
-                  "domainMin": 1990,
+                  "domain": [
+                    1990,
+                    2025
+                  ],
                   "nice": false
                 }
               },
@@ -516,7 +534,10 @@
                   "grid": false
                 },
                 "scale": {
-                  "domainMin": 1990,
+                  "domain": [
+                    1990,
+                    2025
+                  ],
                   "nice": false
                 }
               },
@@ -568,7 +589,10 @@
                   "grid": false
                 },
                 "scale": {
-                  "domainMin": 1990,
+                  "domain": [
+                    1990,
+                    2025
+                  ],
                   "nice": false
                 }
               },
@@ -620,7 +644,10 @@
                   "grid": false
                 },
                 "scale": {
-                  "domainMin": 1990,
+                  "domain": [
+                    1990,
+                    2025
+                  ],
                   "nice": false
                 }
               },
@@ -649,7 +676,7 @@
     {
       "name": "states",
       "title": "Homes in Massachusetts and Florida paid over three times as much for natural gas as homes in Idaho in 2025",
-      "description": "The six dearest and six cheapest states, US dollars per thousand cubic feet, 2025. The US average was $15.23. Few homes in Hawaii and Florida use gas.",
+      "description": "The six dearest and six cheapest states, US dollars per thousand cubic feet, 2025. The US average was $15.23. Few homes in Hawaii use gas.",
       "resources": [
         "annual"
       ],
@@ -738,7 +765,7 @@
                 "scale": {
                   "domain": [
                     0,
-                    60
+                    65
                   ]
                 }
               },
@@ -810,7 +837,7 @@
                 "scale": {
                   "domain": [
                     0,
-                    60
+                    65
                   ]
                 }
               },

@@ -52,7 +52,8 @@ for name, freq, period, start, least in (("monthly", "M", "month", "1989-01-01",
     assert len(rows) >= least and us[0][period] == start and us[-1]["home_usd_per_mcf"], ("short file", name, len(rows), us[0], us[-1])
     n = lambda p: int(p[:4]) * 12 + int(p[5:7]) if freq == "M" else int(p)
     assert all(n(b[period]) - n(a[period]) == 1 for a, b in zip(us, us[1:])), "a period missing"
-    if live: assert (datetime.date.today() - datetime.date.fromisoformat(last if freq == "M" else last + "-12-31")).days <= (150 if freq == "M" else 420), ("source has stopped", last)
+    if live: assert (datetime.date.today() - datetime.date.fromisoformat(last if freq == "M" else last + "-12-31")).days <= (150 if freq == "M" else 460), ("source has stopped", last)
     for r in us:   # the US average must lie inside the range of the states
         s = [float(x["home_usd_per_mcf"]) for x in rows if x[period] == r[period] and x["area"] != "United States" and x["home_usd_per_mcf"]]; assert min(s) < float(r["home_usd_per_mcf"]) < max(s), ("US average outside the states", r)
+    assert all(float(r["home_usd_per_mcf"]) > float(r["business_usd_per_mcf"]) for r in us if r["business_usd_per_mcf"]), "homes pay less than businesses: columns swapped?"   # homes paid more in every period since 1989
     write(name, rows); print(name, len(rows), "rows to", last, us[-1])

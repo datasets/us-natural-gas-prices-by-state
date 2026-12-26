@@ -11,4 +11,4 @@ Retrieved 26 December 2026 with User-Agent `DataHub (+https://datahub.io)`. They
 
 Licence (https://www.eia.gov/about/copyrights_reuse.php): US government publications are in the public domain and not subject to copyright protection; the EIA asks to be credited with the date.
 
-Changes made: started in 1989, the first year with figures for every state; the two kinds of user put side by side, one row per area and period. No price altered. The inflation comparison in the README uses the consumer price index in https://datahub.io/core/cpi-us (yearly averages; October 2025 is missing there).
+Changes made: started in 1989, the first year with monthly figures for every state; the two kinds of user put side by side, one row per area and period. No price altered. The inflation comparison in the README uses the consumer price index in https://datahub.io/core/cpi-us (yearly averages; October 2025 is missing there).
