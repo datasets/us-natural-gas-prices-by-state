@@ -22,7 +22,7 @@ Prices are in US dollars per thousand cubic feet. That is about 10 therms, the u
 - **Few homes in Hawaii use gas**: [under 30,000 in 2025](https://www.eia.gov/dnav/ng/ng_cons_num_a_EPG0_VN3_Count_a.htm). Florida has about 1 million, against 1.6 million in Massachusetts.
 - **It is what customers paid, not the market price.** For that, see [natural gas prices](https://datahub.io/core/natural-gas).
 - **Prices do not cover all the gas sold.** In many states they leave out gas bought from someone other than the local utility. Business prices covered 65% of the gas US businesses used in 2025. The EIA changed which sellers it counts in several states between 2008 and 2011.
-- **Months in 2026 are preliminary and incomplete.** Florida has none, and between three and eight states or areas are missing each month. Wyoming, Nebraska and New York have gaps in 1995 or 1996.
+- **Months in 2026 are preliminary and incomplete.** Florida has none, and between two and eight states or areas are missing each month. Wyoming, Nebraska and New York have gaps in 1995 or 1996.
 
 ## Source and licence
 

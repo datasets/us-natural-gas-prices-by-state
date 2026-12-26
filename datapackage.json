@@ -126,7 +126,7 @@
     {
       "name": "since-1990",
       "title": "US homes paid 41% more for natural gas in 2025 than in 2020. In Massachusetts it was 71% more",
-      "description": "Average price for homes, US dollars per thousand cubic feet, by year, 1990 to 2025. Taxes and fixed charges included; not adjusted for inflation. After inflation the US rise since 2020 is about 14%.",
+      "description": "Average price for homes, US dollars per thousand cubic feet, by year since 1990. Taxes and fixed charges included; not adjusted for inflation. After inflation the US rise since 2020 is about 14%.",
       "resources": [
         "annual"
       ],
@@ -145,6 +145,15 @@
           },
           {
             "filter": "datum.yr >= 1990"
+          },
+          {
+            "joinaggregate": [
+              {
+                "op": "max",
+                "field": "yr",
+                "as": "last"
+              }
+            ]
           }
         ],
         "layer": [
@@ -170,10 +179,7 @@
                   "grid": false
                 },
                 "scale": {
-                  "domain": [
-                    1990,
-                    2025
-                  ],
+                  "domainMin": 1990,
                   "nice": false
                 }
               },
@@ -233,10 +239,7 @@
                   "grid": false
                 },
                 "scale": {
-                  "domain": [
-                    1990,
-                    2025
-                  ],
+                  "domainMin": 1990,
                   "nice": false
                 }
               },
@@ -296,10 +299,7 @@
                   "grid": false
                 },
                 "scale": {
-                  "domain": [
-                    1990,
-                    2025
-                  ],
+                  "domainMin": 1990,
                   "nice": false
                 }
               },
@@ -367,10 +367,7 @@
                   "grid": false
                 },
                 "scale": {
-                  "domain": [
-                    1990,
-                    2025
-                  ],
+                  "domainMin": 1990,
                   "nice": false
                 }
               },
@@ -423,10 +420,7 @@
                   "grid": false
                 },
                 "scale": {
-                  "domain": [
-                    1990,
-                    2025
-                  ],
+                  "domainMin": 1990,
                   "nice": false
                 }
               },
@@ -479,10 +473,7 @@
                   "grid": false
                 },
                 "scale": {
-                  "domain": [
-                    1990,
-                    2025
-                  ],
+                  "domainMin": 1990,
                   "nice": false
                 }
               },
@@ -508,7 +499,7 @@
           {
             "transform": [
               {
-                "filter": "datum.area == 'Massachusetts' && datum.yr == 2025"
+                "filter": "datum.area == 'Massachusetts' && datum.yr == datum.last"
               },
               {
                 "calculate": "'$' + format(datum.v,'.0f')",
@@ -534,10 +525,7 @@
                   "grid": false
                 },
                 "scale": {
-                  "domain": [
-                    1990,
-                    2025
-                  ],
+                  "domainMin": 1990,
                   "nice": false
                 }
               },
@@ -563,7 +551,7 @@
           {
             "transform": [
               {
-                "filter": "datum.area == 'United States' && datum.yr == 2025"
+                "filter": "datum.area == 'United States' && datum.yr == datum.last"
               },
               {
                 "calculate": "'$' + format(datum.v,'.0f')",
@@ -589,10 +577,7 @@
                   "grid": false
                 },
                 "scale": {
-                  "domain": [
-                    1990,
-                    2025
-                  ],
+                  "domainMin": 1990,
                   "nice": false
                 }
               },
@@ -618,7 +603,7 @@
           {
             "transform": [
               {
-                "filter": "datum.area == 'Idaho' && datum.yr == 2025"
+                "filter": "datum.area == 'Idaho' && datum.yr == datum.last"
               },
               {
                 "calculate": "'$' + format(datum.v,'.0f')",
@@ -644,10 +629,7 @@
                   "grid": false
                 },
                 "scale": {
-                  "domain": [
-                    1990,
-                    2025
-                  ],
+                  "domainMin": 1990,
                   "nice": false
                 }
               },
