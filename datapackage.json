@@ -170,10 +170,7 @@
                   "grid": false
                 },
                 "scale": {
-                  "domain": [
-                    1990,
-                    2025
-                  ],
+                  "domainMin": 1990,
                   "nice": false
                 }
               },
@@ -233,10 +230,7 @@
                   "grid": false
                 },
                 "scale": {
-                  "domain": [
-                    1990,
-                    2025
-                  ],
+                  "domainMin": 1990,
                   "nice": false
                 }
               },
@@ -296,10 +290,7 @@
                   "grid": false
                 },
                 "scale": {
-                  "domain": [
-                    1990,
-                    2025
-                  ],
+                  "domainMin": 1990,
                   "nice": false
                 }
               },
@@ -367,10 +358,7 @@
                   "grid": false
                 },
                 "scale": {
-                  "domain": [
-                    1990,
-                    2025
-                  ],
+                  "domainMin": 1990,
                   "nice": false
                 }
               },
@@ -396,7 +384,7 @@
           {
             "transform": [
               {
-                "filter": "datum.area == 'United States' && datum.yr == 1998"
+                "filter": "datum.area == 'United States' && datum.yr == 2012"
               },
               {
                 "calculate": "'US average'",
@@ -410,7 +398,7 @@
               "color": "#111827",
               "align": "center",
               "dx": 0,
-              "dy": -46
+              "dy": -16
             },
             "encoding": {
               "x": {
@@ -423,10 +411,7 @@
                   "grid": false
                 },
                 "scale": {
-                  "domain": [
-                    1990,
-                    2025
-                  ],
+                  "domainMin": 1990,
                   "nice": false
                 }
               },
@@ -479,10 +464,7 @@
                   "grid": false
                 },
                 "scale": {
-                  "domain": [
-                    1990,
-                    2025
-                  ],
+                  "domainMin": 1990,
                   "nice": false
                 }
               },
@@ -534,10 +516,7 @@
                   "grid": false
                 },
                 "scale": {
-                  "domain": [
-                    1990,
-                    2025
-                  ],
+                  "domainMin": 1990,
                   "nice": false
                 }
               },
@@ -589,10 +568,7 @@
                   "grid": false
                 },
                 "scale": {
-                  "domain": [
-                    1990,
-                    2025
-                  ],
+                  "domainMin": 1990,
                   "nice": false
                 }
               },
@@ -644,10 +620,7 @@
                   "grid": false
                 },
                 "scale": {
-                  "domain": [
-                    1990,
-                    2025
-                  ],
+                  "domainMin": 1990,
                   "nice": false
                 }
               },
