@@ -1,0 +1,855 @@
+{
+  "name": "us-natural-gas-prices-by-state",
+  "title": "US Natural Gas Prices by State, for Homes and Businesses",
+  "description": "US homes paid $15.23 per thousand cubic feet of natural gas in 2025, 41% more than in 2020. Homes in Massachusetts paid over three times as much as in Idaho. Prices for homes and businesses by state, yearly and monthly since 1989.",
+  "keywords": [
+    "natural gas prices by state",
+    "residential natural gas price",
+    "home heating costs",
+    "commercial natural gas price",
+    "gas bill",
+    "cost of natural gas",
+    "EIA"
+  ],
+  "licenses": [
+    {
+      "name": "US-PD",
+      "title": "Public domain (US government)",
+      "path": "https://www.eia.gov/about/copyrights_reuse.php"
+    }
+  ],
+  "sources": [
+    {
+      "title": "US Energy Information Administration: Natural Gas Prices, residential and commercial",
+      "path": "https://www.eia.gov/dnav/ng/ng_pri_sum_a_EPG0_PRS_DMcf_a.htm"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "monthly",
+    "maxLagDays": 190,
+    "workflow": ".github/workflows/update.yml",
+    "gate": {
+      "resources": {
+        "monthly": {
+          "key": [
+            "month",
+            "area"
+          ],
+          "dateField": "month",
+          "maxKeyLoss": 0
+        },
+        "annual": {
+          "key": [
+            "year",
+            "area"
+          ],
+          "maxKeyLoss": 0
+        }
+      }
+    }
+  },
+  "status": "monitored",
+  "resources": [
+    {
+      "name": "annual",
+      "path": "data/annual.csv",
+      "title": "Average natural gas price for homes and businesses, by state and year",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "year",
+          "area"
+        ],
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Calendar year."
+          },
+          {
+            "name": "area",
+            "type": "string",
+            "description": "State, Washington DC (District of Columbia) or United States."
+          },
+          {
+            "name": "home_usd_per_mcf",
+            "type": "number",
+            "description": "Average price paid by homes, US dollars per thousand cubic feet, all charges and taxes included."
+          },
+          {
+            "name": "business_usd_per_mcf",
+            "type": "number",
+            "description": "Average price paid by shops, offices, schools and other services (the EIA's commercial users), US dollars per thousand cubic feet, all charges and taxes included."
+          }
+        ]
+      }
+    },
+    {
+      "name": "monthly",
+      "path": "data/monthly.csv",
+      "title": "Average natural gas price for homes and businesses, by state and month",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "month",
+          "area"
+        ],
+        "fields": [
+          {
+            "name": "month",
+            "type": "date",
+            "description": "First day of the month."
+          },
+          {
+            "name": "area",
+            "type": "string",
+            "description": "State, Washington DC (District of Columbia) or United States."
+          },
+          {
+            "name": "home_usd_per_mcf",
+            "type": "number",
+            "description": "Average price paid by homes, US dollars per thousand cubic feet, all charges and taxes included."
+          },
+          {
+            "name": "business_usd_per_mcf",
+            "type": "number",
+            "description": "Average price paid by shops, offices, schools and other services (the EIA's commercial users), US dollars per thousand cubic feet, all charges and taxes included."
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "since-1990",
+      "title": "US homes paid 41% more for natural gas in 2025 than in 2020. In Massachusetts it was 71% more",
+      "description": "Average price for homes, US dollars per thousand cubic feet, by year, 1990 to 2025. Taxes and fixed charges included; not adjusted for inflation.",
+      "resources": [
+        "annual"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 330,
+        "transform": [
+          {
+            "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+            "as": "yr"
+          },
+          {
+            "calculate": "toNumber(datum.home_usd_per_mcf)",
+            "as": "v"
+          },
+          {
+            "filter": "datum.yr >= 1990"
+          }
+        ],
+        "layer": [
+          {
+            "transform": [
+              {
+                "filter": "datum.area == 'Idaho'"
+              }
+            ],
+            "mark": {
+              "type": "line",
+              "strokeWidth": 1.6,
+              "color": "#8b929d"
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative",
+                "axis": {
+                  "title": "",
+                  "format": "d",
+                  "tickCount": 6,
+                  "grid": false
+                },
+                "scale": {
+                  "domain": [
+                    1990,
+                    2025
+                  ],
+                  "nice": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Dollars per thousand cubic feet",
+                  "format": "$.0f",
+                  "tickCount": 6
+                },
+                "scale": {
+                  "zero": true,
+                  "nice": true
+                }
+              },
+              "tooltip": [
+                {
+                  "field": "yr",
+                  "type": "quantitative",
+                  "title": "Year",
+                  "format": "d"
+                },
+                {
+                  "field": "area",
+                  "type": "nominal",
+                  "title": "Area"
+                },
+                {
+                  "field": "v",
+                  "type": "quantitative",
+                  "title": "Dollars per thousand cubic feet",
+                  "format": "$.2f"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.area == 'Massachusetts'"
+              }
+            ],
+            "mark": {
+              "type": "line",
+              "strokeWidth": 1.6,
+              "color": "#8b929d"
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative",
+                "axis": {
+                  "title": "",
+                  "format": "d",
+                  "tickCount": 6,
+                  "grid": false
+                },
+                "scale": {
+                  "domain": [
+                    1990,
+                    2025
+                  ],
+                  "nice": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Dollars per thousand cubic feet",
+                  "format": "$.0f",
+                  "tickCount": 6
+                },
+                "scale": {
+                  "zero": true,
+                  "nice": true
+                }
+              },
+              "tooltip": [
+                {
+                  "field": "yr",
+                  "type": "quantitative",
+                  "title": "Year",
+                  "format": "d"
+                },
+                {
+                  "field": "area",
+                  "type": "nominal",
+                  "title": "Area"
+                },
+                {
+                  "field": "v",
+                  "type": "quantitative",
+                  "title": "Dollars per thousand cubic feet",
+                  "format": "$.2f"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.area == 'United States'"
+              }
+            ],
+            "mark": {
+              "type": "line",
+              "strokeWidth": 2.4,
+              "color": "#111827"
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative",
+                "axis": {
+                  "title": "",
+                  "format": "d",
+                  "tickCount": 6,
+                  "grid": false
+                },
+                "scale": {
+                  "domain": [
+                    1990,
+                    2025
+                  ],
+                  "nice": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Dollars per thousand cubic feet",
+                  "format": "$.0f",
+                  "tickCount": 6
+                },
+                "scale": {
+                  "zero": true,
+                  "nice": true
+                }
+              },
+              "tooltip": [
+                {
+                  "field": "yr",
+                  "type": "quantitative",
+                  "title": "Year",
+                  "format": "d"
+                },
+                {
+                  "field": "area",
+                  "type": "nominal",
+                  "title": "Area"
+                },
+                {
+                  "field": "v",
+                  "type": "quantitative",
+                  "title": "Dollars per thousand cubic feet",
+                  "format": "$.2f"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.area == 'Massachusetts' && datum.yr == 2005"
+              },
+              {
+                "calculate": "'Massachusetts'",
+                "as": "lab"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "fontSize": 13,
+              "fontWeight": 600,
+              "color": "#6b7280",
+              "align": "right",
+              "dx": -8,
+              "dy": -6
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative",
+                "axis": {
+                  "title": "",
+                  "format": "d",
+                  "tickCount": 6,
+                  "grid": false
+                },
+                "scale": {
+                  "domain": [
+                    1990,
+                    2025
+                  ],
+                  "nice": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Dollars per thousand cubic feet",
+                  "format": "$.0f",
+                  "tickCount": 6
+                },
+                "scale": {
+                  "zero": true,
+                  "nice": true
+                }
+              },
+              "text": {
+                "field": "lab",
+                "type": "nominal"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.area == 'United States' && datum.yr == 1998"
+              },
+              {
+                "calculate": "'US average'",
+                "as": "lab"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "fontSize": 13,
+              "fontWeight": 600,
+              "color": "#111827",
+              "align": "center",
+              "dx": 0,
+              "dy": -46
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative",
+                "axis": {
+                  "title": "",
+                  "format": "d",
+                  "tickCount": 6,
+                  "grid": false
+                },
+                "scale": {
+                  "domain": [
+                    1990,
+                    2025
+                  ],
+                  "nice": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Dollars per thousand cubic feet",
+                  "format": "$.0f",
+                  "tickCount": 6
+                },
+                "scale": {
+                  "zero": true,
+                  "nice": true
+                }
+              },
+              "text": {
+                "field": "lab",
+                "type": "nominal"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.area == 'Idaho' && datum.yr == 2015"
+              },
+              {
+                "calculate": "'Idaho'",
+                "as": "lab"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "fontSize": 13,
+              "fontWeight": 600,
+              "color": "#6b7280",
+              "align": "center",
+              "dx": 0,
+              "dy": 20
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative",
+                "axis": {
+                  "title": "",
+                  "format": "d",
+                  "tickCount": 6,
+                  "grid": false
+                },
+                "scale": {
+                  "domain": [
+                    1990,
+                    2025
+                  ],
+                  "nice": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Dollars per thousand cubic feet",
+                  "format": "$.0f",
+                  "tickCount": 6
+                },
+                "scale": {
+                  "zero": true,
+                  "nice": true
+                }
+              },
+              "text": {
+                "field": "lab",
+                "type": "nominal"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.area == 'Massachusetts' && datum.yr == 2025"
+              },
+              {
+                "calculate": "'$' + format(datum.v,'.0f')",
+                "as": "lab"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "fontSize": 13,
+              "fontWeight": 600,
+              "color": "#6b7280",
+              "align": "left",
+              "dx": 5
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative",
+                "axis": {
+                  "title": "",
+                  "format": "d",
+                  "tickCount": 6,
+                  "grid": false
+                },
+                "scale": {
+                  "domain": [
+                    1990,
+                    2025
+                  ],
+                  "nice": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Dollars per thousand cubic feet",
+                  "format": "$.0f",
+                  "tickCount": 6
+                },
+                "scale": {
+                  "zero": true,
+                  "nice": true
+                }
+              },
+              "text": {
+                "field": "lab",
+                "type": "nominal"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.area == 'United States' && datum.yr == 2025"
+              },
+              {
+                "calculate": "'$' + format(datum.v,'.0f')",
+                "as": "lab"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "fontSize": 13,
+              "fontWeight": 600,
+              "color": "#111827",
+              "align": "left",
+              "dx": 5
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative",
+                "axis": {
+                  "title": "",
+                  "format": "d",
+                  "tickCount": 6,
+                  "grid": false
+                },
+                "scale": {
+                  "domain": [
+                    1990,
+                    2025
+                  ],
+                  "nice": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Dollars per thousand cubic feet",
+                  "format": "$.0f",
+                  "tickCount": 6
+                },
+                "scale": {
+                  "zero": true,
+                  "nice": true
+                }
+              },
+              "text": {
+                "field": "lab",
+                "type": "nominal"
+              }
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.area == 'Idaho' && datum.yr == 2025"
+              },
+              {
+                "calculate": "'$' + format(datum.v,'.0f')",
+                "as": "lab"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "fontSize": 13,
+              "fontWeight": 600,
+              "color": "#6b7280",
+              "align": "left",
+              "dx": 5
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "quantitative",
+                "axis": {
+                  "title": "",
+                  "format": "d",
+                  "tickCount": 6,
+                  "grid": false
+                },
+                "scale": {
+                  "domain": [
+                    1990,
+                    2025
+                  ],
+                  "nice": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Dollars per thousand cubic feet",
+                  "format": "$.0f",
+                  "tickCount": 6
+                },
+                "scale": {
+                  "zero": true,
+                  "nice": true
+                }
+              },
+              "text": {
+                "field": "lab",
+                "type": "nominal"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "states",
+      "title": "Homes in Massachusetts and Florida paid over three times as much for natural gas as homes in Idaho in 2025",
+      "description": "The six dearest and six cheapest states, US dollars per thousand cubic feet, 2025. The US average was $15.23. Few homes in Hawaii and Florida use gas.",
+      "resources": [
+        "annual"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 340,
+        "transform": [
+          {
+            "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+            "as": "yr"
+          },
+          {
+            "calculate": "toNumber(datum.home_usd_per_mcf)",
+            "as": "v"
+          },
+          {
+            "filter": "datum.yr == 2025"
+          },
+          {
+            "filter": {
+              "field": "area",
+              "oneOf": [
+                "Hawaii",
+                "Florida",
+                "Massachusetts",
+                "Rhode Island",
+                "California",
+                "Texas",
+                "New Mexico",
+                "Utah",
+                "South Dakota",
+                "North Dakota",
+                "Montana",
+                "Idaho"
+              ]
+            }
+          },
+          {
+            "calculate": "datum.v > 15.23",
+            "as": "dear"
+          }
+        ],
+        "layer": [
+          {
+            "mark": {
+              "type": "bar",
+              "height": {
+                "band": 0.72
+              }
+            },
+            "encoding": {
+              "y": {
+                "field": "area",
+                "type": "nominal",
+                "sort": [
+                  "Hawaii",
+                  "Florida",
+                  "Massachusetts",
+                  "Rhode Island",
+                  "California",
+                  "Texas",
+                  "New Mexico",
+                  "Utah",
+                  "South Dakota",
+                  "North Dakota",
+                  "Montana",
+                  "Idaho"
+                ],
+                "axis": {
+                  "title": "",
+                  "labelFontSize": 13,
+                  "labelLimit": 220,
+                  "ticks": false,
+                  "domain": false
+                }
+              },
+              "x": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Dollars per thousand cubic feet",
+                  "format": "$.0f",
+                  "tickCount": 5
+                },
+                "scale": {
+                  "domain": [
+                    0,
+                    60
+                  ]
+                }
+              },
+              "color": {
+                "condition": {
+                  "test": "datum.dear",
+                  "value": "#111827"
+                },
+                "value": "#b6bcc6"
+              },
+              "tooltip": [
+                {
+                  "field": "area",
+                  "type": "nominal",
+                  "title": "State"
+                },
+                {
+                  "field": "v",
+                  "type": "quantitative",
+                  "title": "Dollars per thousand cubic feet",
+                  "format": "$.2f"
+                }
+              ]
+            }
+          },
+          {
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "dx": 5,
+              "fontSize": 13,
+              "fontWeight": 600,
+              "color": "#111827"
+            },
+            "encoding": {
+              "y": {
+                "field": "area",
+                "type": "nominal",
+                "sort": [
+                  "Hawaii",
+                  "Florida",
+                  "Massachusetts",
+                  "Rhode Island",
+                  "California",
+                  "Texas",
+                  "New Mexico",
+                  "Utah",
+                  "South Dakota",
+                  "North Dakota",
+                  "Montana",
+                  "Idaho"
+                ],
+                "axis": {
+                  "title": "",
+                  "labelFontSize": 13,
+                  "labelLimit": 220,
+                  "ticks": false,
+                  "domain": false
+                }
+              },
+              "x": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Dollars per thousand cubic feet",
+                  "format": "$.0f",
+                  "tickCount": 5
+                },
+                "scale": {
+                  "domain": [
+                    0,
+                    60
+                  ]
+                }
+              },
+              "text": {
+                "field": "v",
+                "type": "quantitative",
+                "format": "$.2f"
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
