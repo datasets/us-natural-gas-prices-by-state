@@ -384,7 +384,7 @@
           {
             "transform": [
               {
-                "filter": "datum.area == 'United States' && datum.yr == 2012"
+                "filter": "datum.area == 'United States' && datum.yr == 1995"
               },
               {
                 "calculate": "'US average'",
@@ -398,7 +398,7 @@
               "color": "#111827",
               "align": "center",
               "dx": 0,
-              "dy": -16
+              "dy": -17
             },
             "encoding": {
               "x": {
